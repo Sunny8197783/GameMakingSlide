@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경보 이전 — AI:ON 2026 발표</title>
+<meta name="description" content="AI:ON 2026 · 팀 HWH · 경보 이전 (Before the Siren) 발표 자료">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<main class="viewport">
+  <div class="deck" aria-roledescription="slide deck">
+
+<!-- SLIDES -->
+<section class="slide s-cover" data-title="경보 이전">
+  <div class="cover-art"><img src="assets/street_night.jpg" alt="20:05 공습경보 직전의 밤거리"></div>
+  <div class="siren-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="kicker" data-anim="fade">AI:ON 2026 · 팀 HWH · T-2026-0034</div>
+  <h1 data-anim="fade-up">경보 이전<span class="sub-en">Before the Siren</span></h1>
+  <p class="lead" data-anim="fade-up" style="word-break:keep-all">경보가 울리기 전의 준비가,<br><span class="hl">울린 뒤의 선택지</span>를 바꿉니다</p>
+  <div class="meta" data-stagger>
+    <div>엔진<b>Unity 6.3 URP</b></div>
+    <div>제작<b>Claude Code + MCP for Unity</b></div>
+    <div>도구<b>시나리오 스튜디오</b></div>
+  </div>
+  <aside class="notes" data-time="15초">안녕하십니까, 팀 HWH입니다.
+저희는 민방위 대비 이야기 게임, <em>〈경보 이전〉</em>을 만들었습니다.
+그리고 이 게임을 누구나 다시 만들 수 있게 해 주는 제작 도구, <em>시나리오 스튜디오</em>도 함께 소개하겠습니다.</aside>
+</section>
+<section class="slide s-media-full" data-title="경보가 울린 뒤엔, 늦습니다" data-step="120">
+  <img src="assets/street_night.jpg" alt="20:05 공습경보 직전의 밤거리">
+  <div class="shade"></div>
+  <div class="siren-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="caption" style="word-break:keep-all">
+    <div class="kicker" data-anim="fade">화요일 저녁 <span class="mono"><span data-count="20" data-nogroup>0</span>:0<span data-count="5">0</span></span></div>
+    <h2 data-anim="fade-up">경보가 울린 뒤엔, <span class="hl">늦습니다.</span></h2>
+    <p data-anim="fade-up">불이 꺼지고, 사이렌이 울리고, 위급재난문자가 뜹니다.</p>
+    <div class="chips" data-stagger="120"><span class="chip amber">무엇을 들고?</span><span class="chip amber">어디로?</span><span class="chip teal">누구와?</span></div>
+  </div>
+  <aside class="notes" data-time="25초">화요일 저녁, <em>여덟 시 오 분</em>입니다.
+불이 꺼지고, 사이렌이 울리고, 휴대폰에 위급재난문자가 뜹니다.
+이때 무엇을 들고, 어디로, 누구와 가야 할까요?
+그 답을 경보가 울린 다음에 찾기 시작하면 <em>늦습니다</em>.
+그래서 저희 게임의 제목이 〈경보 이전〉입니다.</aside>
+</section>
+<section class="slide s-cards" data-title="03 문제" data-step="80">
+  <div class="kicker" data-anim="fade">문제</div>
+  <h2 data-anim="fade-up" style="word-break:keep-all">알고는 있지만, <span class="hl">해 본 적은 없습니다</span></h2>
+  <p class="lead" data-anim="fade-up" style="word-break:keep-all">지금의 민방위 교육은 대부분 듣고 보는 교육입니다</p>
+  <div class="cards c4" data-stagger="110" style="word-break:keep-all">
+    <div class="card"><div class="ico">🔇</div><h3>수동적인 교육</h3><p>보고 듣기만, 직접 판단할 기회가 없음</p></div>
+    <div class="card"><div class="ico">❓</div><h3>경보 뒤의 혼란</h3><p>무엇을 챙기고 어디로 갈지 순서가 없음</p></div>
+    <div class="card"><div class="ico">📣</div><h3>소문과 가짜뉴스</h3><p>사실·추정·소문이 섞여 잘못된 판단으로</p></div>
+    <div class="card teal"><div class="ico">🧓</div><h3>혼자 못 가는 이웃</h3><p>도움이 필요한 사람의 자리가 빠져 있음</p></div>
+  </div>
+  <aside class="notes" data-time="28초">문제는 단순합니다. 많은 분들이 대피 요령을 <em>들어 본 적은 있지만, 해 본 적은 없습니다.</em>
+지금의 민방위 교육은 대부분 보고 듣는 방식이라, 막상 경보가 울리면 순서가 떠오르지 않습니다.
+사실과 소문이 섞이고, 혼자 계단을 내려가기 어려운 이웃은 쉽게 잊힙니다.
+그래서 저희는 이것을 <em>직접 판단해 보는 경험</em>으로 바꾸고 싶었습니다.</aside>
+</section>
+<section class="slide s-split" data-title="해결 — 〈경보 이전〉">
+  <div class="split-text">
+    <div class="kicker teal" data-anim="fade">해결</div>
+    <h2 data-anim="fade-up">직접 겪어 보는 민방위,<br><span class="hl">〈경보 이전〉</span></h2>
+    <ul class="ticks" data-stagger>
+      <li>연무동의 ‘정민’이 되어 사흘의 준비 → 공습경보 → 대피소 → 공식 대피</li>
+      <li>사재기가 아니라 <span class="hl-teal">정보 확인 · 판단 · 이웃과 함께</span></li>
+      <li>적·폭력·부상 장면 없음, 안전 문장은 모두 공식 출처</li>
+    </ul>
+    <div class="chips" data-stagger>
+      <span class="chip teal">Unity 6.3 URP</span>
+      <span class="chip">Windows 빌드</span>
+      <span class="chip amber">웹 원작 safe-route 확장</span>
+    </div>
+  </div>
+  <div class="split-media" data-anim="scale">
+    <div class="frame" style="aspect-ratio:16/9"><img src="assets/shelter_garage.jpg" alt="지하주차장 대피소 장면"><span class="tag">플레이 화면</span><div class="cap">지하주차장 대피소 — 실제 군중과 안내 흐름</div></div>
+  </div>
+  <aside class="notes" data-time="28초">그래서 만든 것이 <em>〈경보 이전〉</em>입니다.
+웹 원작을 Unity 6.3으로 옮기고 크게 넓혔습니다.
+플레이어는 가상 동네 연무동의 정민이 되어, 사흘의 준비부터 공습경보, 대피소, 공식 대피까지 직접 겪습니다.
+핵심은 사재기가 아니라 <em>정보를 확인하고, 판단하고, 이웃과 함께 버티는 것</em>입니다.
+적이나 폭력 장면은 하나도 없습니다.</aside>
+</section>
+<section class="slide s-split media-left" data-title="시연 ① 대피소 심폐소생술">
+  <div class="split-media" data-anim="scale">
+    <div class="frame"><img src="assets/cpr_debrief.jpg" alt="CPR 돌아보기 그래프"><span class="tag">플레이 화면</span><div class="cap">돌아보기 · 압박의 질 — 숨은 피로 그래프</div></div>
+  </div>
+  <div class="split-text" style="word-break:keep-all">
+    <div class="kicker" data-anim="fade">시연 하이라이트 ① 대피소 심폐소생술</div>
+    <h2 data-anim="fade-up">게이지는 높은데,<br><span class="hl">압박은 얕아지고</span> 있었습니다</h2>
+    <ul class="ticks" data-stagger>
+      <li>특정인을 지목해 119·AED 요청</li>
+      <li>분당 110회 박자 리듬 판정</li>
+      <li>지치기 전에 교대 → AED → 인계</li>
+    </ul>
+    <p class="source">근거: 질병관리청 2026 지침 — 약 5cm, 분당 100~120회, 30:2</p>
+  </div>
+  <aside class="notes" data-time="28초">대표 장면 하나 보여 드리겠습니다. 대피소에서 할아버지가 쓰러집니다.
+플레이어는 ‘관리자님, 119에 신고해 주세요’처럼 특정인을 지목하고, 박자에 맞춰 가슴을 누릅니다.
+끝나면 돌아보기 그래프가 나옵니다. <em>게이지는 높았지만, 실제 압박은 이미 얕아지고 있었습니다.</em>
+그래서 지치기 전에 교대해야 한다는 걸 몸으로 배웁니다.</aside>
+</section>
+<section class="slide s-flow" data-title="AI 제작 파이프라인" data-step="80">
+  <div class="kicker teal" data-anim="fade">AI 활용</div>
+  <h2 data-anim="fade-up">AI가 <span class="hl">Unity 에디터</span>를 직접 다룹니다</h2>
+  <p class="lead" data-anim="fade-up" style="word-break:keep-all">Claude Code + MCP for Unity — 컴파일·테스트·플레이·스크린샷·씬 수정</p>
+  <div class="flow" data-anim="fade" data-delay="500" data-interval="600" data-keep-pulse>
+    <div class="step"><div class="dot">1</div><div class="bar"></div><h3>병렬 구현</h3><p>여러 에이전트가 동시에</p></div>
+    <div class="step"><div class="dot">2</div><div class="bar"></div><h3>Unity 통합</h3><p>MCP로 컴파일·테스트</p></div>
+    <div class="step"><div class="dot">3</div><div class="bar"></div><h3>적대적 리뷰</h3><p>리뷰어가 반박 검증</p></div>
+    <div class="step"><div class="dot">4</div><div class="bar"></div><h3>수정</h3><p>테스트 전부 통과까지</p></div>
+    <div class="step"><div class="dot">5</div><div class="bar"></div><h3>자동 플레이테스트</h3><p>시간 측정·스크린샷 QA</p></div>
+    <div class="step teal"><div class="dot">6</div><div class="bar"></div><h3>심사 기준 채점</h3><p>다음 할 일을 결정</p></div>
+  </div>
+  <aside class="notes" data-time="28초">이제 어떻게 만들었는지 말씀드리겠습니다.
+저희는 Claude Code와 MCP for Unity를 연결해, <em>AI가 Unity 에디터를 직접 다루게</em> 했습니다.
+컴파일하고, 테스트를 돌리고, 플레이하며 스크린샷을 찍고, 씬을 고칩니다.
+여러 에이전트가 병렬로 구현하고, 다른 에이전트가 반박하듯 리뷰한 뒤 고쳤습니다.
+마지막엔 자동 플레이테스트를 하고, <em>심사 기준으로 채점</em>해 다음 할 일을 정했습니다.</aside>
+</section>
+<section class="slide s-stats" data-title="품질 증거">
+  <div class="kicker teal" data-anim="fade">품질 증거</div>
+  <h2 data-anim="fade-up">빠르게 만들고, <span class="hl-teal">끝까지 검증</span>했습니다</h2>
+  <div class="stats c4" data-stagger="90">
+    <div class="stat teal"><div class="val"><span data-count="1396">0</span><span class="unit">/1396</span></div><div class="lbl">EditMode 테스트 통과 ✓</div></div>
+    <div class="stat"><div class="val"><span data-count="23">0</span><span class="unit">개</span></div><div class="lbl">원작 대조 골든 데이터</div></div>
+    <div class="stat"><div class="val"><span data-count="3034">0</span><span class="unit">장</span></div><div class="lbl">시각 QA 스크린샷</div></div>
+    <div class="stat"><div class="val"><span data-count="244">0</span><span class="unit">+</span></div><div class="lbl">서브에이전트 작업 기록</div></div>
+  </div>
+  <p class="lead" data-anim="fade-up" style="word-break:keep-all">EditMode 테스트 전부 통과 · <span class="hl">Windows 빌드 실행 확인</span></p>
+  <aside class="notes" data-time="28초">결과를 숫자로 보여 드립니다.
+EditMode 테스트 <em>1,396개가 모두 통과</em>합니다.
+원작을 실제로 돌려 만든 골든 데이터 23개로, 이야기와 수치가 바뀌지 않았는지 대조했습니다.
+화면은 스크린샷 3,034장으로 점검했고, 서브에이전트 작업 기록은 244개가 넘습니다.
+피드백에서 찾은 결함은 고친 뒤 <em>Windows 빌드로 다시 확인</em>했습니다.</aside>
+</section>
+<section class="slide s-split" data-title="시나리오 스튜디오 흐름" style="word-break:keep-all">
+  <div class="split-text">
+    <div class="kicker teal" data-anim="fade">멘토링 반영 · AiOn 시나리오 스튜디오</div>
+    <h2 data-anim="fade-up">키워드 하나에서<br><span class="hl">Unity 프로토타입</span>까지</h2>
+    <ul class="ticks" data-stagger="110">
+      <li>키워드 → 여러 시나리오 안 동시 생성</li>
+      <li>편집·확정 후 개발 사양 질문에 답변</li>
+      <li>Claude Code가 <span class="hl-teal">MCP</span>로 Unity 씬 제작</li>
+      <li>화면에 동그라미 → 바로 리비전</li>
+    </ul>
+  </div>
+  <div class="split-media" data-anim="scale">
+    <div class="frame" style="aspect-ratio:16/10"><img src="assets/tool_home.jpg" alt="AiOn 시나리오 스튜디오 홈 화면"><span class="tag">실제 툴 화면</span><div class="cap">6단계 제작 흐름이 한눈에</div></div>
+  </div>
+  <aside class="notes" data-time="28초">그렇게 만든 것이 <em>AiOn 시나리오 스튜디오</em>입니다.
+키워드 하나를 넣으면 서로 다른 시나리오가 여러 안 동시에 나옵니다.
+한 안을 다듬어 확정하고 개발 사양 질문에 답하면, 그 답이 브리프가 되어 Claude Code로 넘어갑니다.
+Claude Code는 <em>MCP로 Unity에 직접</em> 프로토타입을 만듭니다.
+마지막으로 화면에 동그라미를 그려 고칠 점을 적으면, 같은 세션으로 수정 요청이 전달됩니다.</aside>
+</section>
+<section class="slide s-cards" data-title="한 시나리오, 일곱 가지 결과물" style="word-break:keep-all">
+  <div class="kicker teal" data-anim="fade">원소스 멀티유즈</div>
+  <h2 data-anim="fade-up">한 시나리오, <span class="hl">일곱 가지</span> 결과물</h2>
+  <p class="lead" data-anim="fade-up">버튼 한 번에 전개 · 원작을 고치면 <span class="hl-teal">‘재전개 필요’</span> 표시</p>
+  <div class="cards" data-stagger="90">
+    <div class="card"><div class="ico">🎞</div><h3>웹툰 콘티 · 숏폼 60초</h3><p>홍보·미리보기 원고</p></div>
+    <div class="card"><div class="ico">🗂</div><h3>카드뉴스 · 1분 피치</h3><p>기관 홍보와 발표</p></div>
+    <div class="card"><div class="ico">🎲</div><h3>보드게임·방탈출 룰북</h3><p>오프라인 체험 교육</p></div>
+    <div class="card teal"><div class="ico">📚</div><h3>수업 지도안 · 형성평가</h3><p>교사가 바로 쓰는 자료</p></div>
+    <div class="card teal"><div class="ico">🎓</div><h3>학습 설계 내장</h3><p>백워드 설계 · Kolb 사이클</p></div>
+    <div class="card teal"><div class="ico">📦</div><h3>제작 원장 · 패키지</h3><p>호출별 시간·비용, GDD 내보내기</p></div>
+  </div>
+  <aside class="notes" data-time="28초">멘토링의 핵심이었던 <em>원소스 멀티유즈</em>입니다.
+시나리오 하나를 웹툰 콘티, 숏폼, 카드뉴스, 보드게임 룰북, 1분 피치, 수업 지도안, 형성평가 문항, <em>일곱 가지로 한 번에</em> 전개합니다.
+학습 목표와 경험학습 사이클, 형성평가가 함께 설계되고요,
+모든 AI 호출은 제작 원장에 시간과 비용이 기록돼, GDD가 담긴 제작 패키지로 내보냅니다.</aside>
+</section>
+<section class="slide s-cards" data-title="확장과 파급력" style="word-break:keep-all">
+  <div class="kicker" data-anim="fade">확장과 파급력</div>
+  <h2 data-anim="fade-up">교실에서, 민방위 교육장에서,<br><span class="hl">다음 재난으로</span></h2>
+  <div class="cards c4" data-stagger="90">
+    <div class="card"><div class="ico">🏫</div><h3>학교 수업</h3><p>교사용 30분 모드 + 수업 지도안</p></div>
+    <div class="card"><div class="ico">🛡</div><h3>민방위 교육</h3><p>듣는 교육에서 직접 판단하는 체험으로</p></div>
+    <div class="card teal"><div class="ico">🌊</div><h3>다른 재난으로</h3><p>스튜디오로 지진·화재·홍수 시나리오 생산</p></div>
+    <div class="card teal"><div class="ico">♿</div><h3>모두를 위해</h3><p>접근성 모드 6종 · 사실 데이터 JSON 분리</p></div>
+  </div>
+  <aside class="notes" data-time="28초">확장 방향은 분명합니다.
+교사용 30분 모드와 수업 지도안으로 <em>학교 수업 한 차시</em>에 바로 넣을 수 있고,
+민방위 교육을 듣는 교육에서 <em>해 보는 교육</em>으로 바꿀 수 있습니다.
+스튜디오가 있기 때문에 지진, 화재, 홍수 시나리오도 같은 방식으로 만들 수 있습니다.
+접근성 모드까지 갖춰, 더 많은 사람에게 닿을 수 있습니다.</aside>
+</section>
+<section class="slide s-end" data-title="준비는, 경보가 울리기 전에.">
+  <div class="cover-art"><img src="assets/title.jpg" alt="〈경보 이전〉 타이틀 화면" style="opacity:.28"></div>
+  <div class="siren-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="kicker" data-anim="fade">경보 이전 · Before the Siren</div>
+  <h1 data-anim="scale" style="word-break:keep-all">준비는, 경보가 <span class="hl">울리기 전에.</span></h1>
+  <p class="lead" data-anim="fade-up" style="word-break:keep-all">Windows 빌드 · 장면 바로가기 12개 · 교사용 30분 모드</p>
+  <div class="links" data-stagger>
+    <span class="chip amber">github.com/Sunny8197783/AiOnUnity</span>
+    <span class="chip teal">팀 HWH · T-2026-0034</span>
+  </div>
+  <aside class="notes" data-time="15초">경보가 울린 뒤엔 늦습니다.
+하지만 <em>경보 이전의 준비</em>는 누구나, 지금 할 수 있습니다.
+〈경보 이전〉과 시나리오 스튜디오로 그 준비를 더 많은 재난으로 넓히겠습니다.
+들어 주셔서 감사합니다. 팀 HWH였습니다.</aside>
+</section>
+
+  </div>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

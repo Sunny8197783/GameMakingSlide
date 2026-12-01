@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>발표자 창 · 경보 이전</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0b0e13;--panel:#141922;--line:#252c38;--ink:#eef2f7;--ink2:#9aa6b8;--amber:#ffb020;--teal:#2ad4c0;--red:#ff5a4f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Pretendard,"Pretendard Variable","Malgun Gothic","맑은 고딕",sans-serif}
+body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px;padding:14px;height:100vh;overflow:hidden}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.num{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.num small{color:var(--ink2);font-weight:500;font-size:20px}
+.title{font-size:22px;font-weight:700;flex:1;min-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{display:flex;align-items:center;gap:10px}
+.clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--teal)}
+.target{font-size:17px;color:var(--ink2);font-variant-numeric:tabular-nums}.target.over{color:var(--red);font-weight:700}
+button{background:#1e2531;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer}
+button:hover{border-color:var(--amber)}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;overflow:auto;font-size:30px;line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+.notes em{color:var(--amber);font-style:normal;font-weight:700}
+.notes .muted{color:var(--ink2)}
+.side{display:flex;flex-direction:column;gap:12px;min-height:0}
+.pv{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pv h4{margin:0 0 8px;font-size:14px;letter-spacing:.06em;color:var(--ink2);font-weight:600}
+.pv h4 b{color:var(--ink);font-size:17px;letter-spacing:0;margin-left:6px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#000}
+.frame iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+.pv.cur{border-color:var(--amber)}
+.keys{color:var(--ink2);font-size:13px;margin-top:auto}
+.status{font-size:13px;color:var(--ink2)}.status.ok{color:var(--teal)}
+@media (max-width:800px){body{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto;overflow:auto;padding:16px}.notes{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="num"><span id="n">–</span><small> / <span id="tot">–</span></small></div>
+  <div class="title" id="title">발표자 창</div>
+  <span class="status" id="status">발표 창 연결 대기</span>
+  <div class="timer">
+    <span class="clock" id="clock">00:00</span>
+    <span class="target" id="target"></span>
+    <button id="tStart">시작</button><button id="tReset">리셋</button>
+  </div>
+  <button id="bPrev" aria-label="이전">◀</button><button id="bNext" aria-label="다음">▶</button>
+</header>
+<div class="notes" id="notes"><span class="muted">대본을 불러오는 중…</span></div>
+<div class="side">
+  <div class="pv cur"><h4>현재 슬라이드</h4><div class="frame"><iframe id="fCur" title="현재 슬라이드" tabindex="-1"></iframe></div></div>
+  <div class="pv"><h4>다음<b id="nextTitle">–</b></h4><div class="frame"><iframe id="fNext" title="다음 슬라이드" tabindex="-1"></iframe></div></div>
+  <div class="keys">← / → / Space 이동 · T 타이머 시작/정지 · R 리셋 · 발표 창에서 P로 열기</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var n=parseInt(location.hash.slice(1),10)||1, total=0, slideSec=0, slideStart=Date.now();
+  var chan=null; try{chan=new BroadcastChannel("aion-deck")}catch(e){}
+  var fCur=$("fCur"), fNext=$("fNext");
+  function src(k){return "index.html?preview=1#"+k}
+  fCur.src=src(n); fNext.src=src(n+1);
+
+  function fitFrames(){[fCur,fNext].forEach(function(f){var w=f.parentNode.clientWidth;f.style.transform="scale("+(w/1920)+")"})}
+  window.addEventListener("resize",fitFrames); fitFrames();
+
+  function doc(){try{var d=fCur.contentDocument;return d&&d.querySelector(".deck")?d:null}catch(e){return null}}
+  function slidesOf(d){return Array.prototype.slice.call(d.querySelectorAll(".deck > .slide"))}
+  function titleOf(s){if(!s)return"";var h=s.getAttribute("data-title")||(s.querySelector("h1,h2")||{}).textContent||"";return h.replace(/\s+/g," ").trim().slice(0,70)}
+  function parseSec(s,a){
+    var v=(s&&s.getAttribute("data-seconds"))||(a&&a.getAttribute("data-seconds"));
+    if(v)return parseInt(v,10)||0;
+    var t=a&&a.getAttribute("data-time"); if(!t)return 0;
+    var m=/(\d+)\s*분/.exec(t), sc=/(\d+)\s*초/.exec(t), sec=0;
+    if(m)sec+=parseInt(m[1],10)*60; if(sc)sec+=parseInt(sc[1],10);
+    if(!m&&!sc&&/^\s*\d+\s*$/.test(t))sec=parseInt(t,10);
+    return sec;
+  }
+  function render(){
+    $("n").textContent=n;
+    var d=doc();
+    if(!d){
+      $("tot").textContent=total||"–";
+      $("notes").innerHTML='<span class="muted">GitHub Pages 주소에서 열어 주세요\n(file://에서는 대본을 읽을 수 없습니다. 이동은 됩니다.)</span>';
+      $("title").textContent="슬라이드 "+n; $("nextTitle").textContent=""; slideSec=0; return;
+    }
+    var ss=slidesOf(d); total=ss.length; $("tot").textContent=total;
+    var s=ss[n-1], a=s&&s.querySelector("aside.notes");
+    $("title").textContent=titleOf(s);
+    $("notes").innerHTML=a?a.innerHTML.trim().replace(/\n[ \t]+/g,"\n"):'<span class="muted">(대본 없음)</span>';
+    $("nextTitle").textContent=ss[n]?titleOf(ss[n]):"마지막 슬라이드";
+    fNext.style.visibility=ss[n]?"visible":"hidden";
+    slideSec=parseSec(s,a);
+  }
+  function show(k,send){
+    k=total?Math.max(1,Math.min(total,k)):Math.max(1,k);
+    if(k!==n){slideStart=Date.now();$("notes").scrollTop=0}
+    n=k;
+    fCur.src=src(n); fNext.src=src(n+1);
+    if(send&&chan)chan.postMessage({type:"goto",n:n});
+    render(); setTimeout(render,150); tick();
+  }
+  fCur.addEventListener("load",render);
+
+  if(chan){
+    chan.onmessage=function(ev){var m=ev.data||{};if(m.type==="slide"){$("status").textContent="발표 창 연결됨";$("status").className="status ok";if(m.total)total=m.total;if(m.n!==n)show(m.n,false)}};
+    chan.postMessage({type:"hello"});
+  } else { $("status").textContent="동기화 미지원 브라우저"; }
+
+  /* timer */
+  var running=false, acc=0, t0=0;
+  function pad(x){return x<10?"0"+x:""+x}
+  function fmt(t){return pad(Math.floor(t/60))+":"+pad(t%60)}
+  function tick(){
+    var t=Math.floor((acc+(running?Date.now()-t0:0))/1000);
+    $("clock").textContent=fmt(t);
+    if(slideSec){var on=Math.floor((Date.now()-slideStart)/1000);$("target").textContent="이 슬라이드 "+fmt(on)+" / 목표 "+fmt(slideSec);$("target").className="target"+(on>slideSec?" over":"")}
+    else $("target").textContent="";
+  }
+  function toggleT(){if(running){acc+=Date.now()-t0;running=false}else{t0=Date.now();running=true}$("tStart").textContent=running?"일시정지":"시작";tick()}
+  function resetT(){acc=0;t0=Date.now();slideStart=Date.now();tick()}
+  setInterval(tick,500);
+  $("tStart").onclick=toggleT; $("tReset").onclick=resetT;
+  $("bPrev").onclick=function(){show(n-1,true)}; $("bNext").onclick=function(){show(n+1,true)};
+  document.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return; var k=e.key;
+    if(k==="ArrowRight"||k==="PageDown"||k==="ArrowDown"||(k===" "&&!e.shiftKey)){show(n+1,true);e.preventDefault()}
+    else if(k==="ArrowLeft"||k==="PageUp"||k==="ArrowUp"||(k===" "&&e.shiftKey)){show(n-1,true);e.preventDefault()}
+    else if(k==="Home"){show(1,true);e.preventDefault()}
+    else if(k==="End"&&total){show(total,true);e.preventDefault()}
+    else if(k==="t"||k==="T")toggleT();
+    else if(k==="r"||k==="R")resetT();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
